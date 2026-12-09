@@ -3,6 +3,8 @@ import { useState } from 'react';
 import { Container, Row, Col, Button } from 'react-bootstrap';
 import { ThemeContext } from './modules/ThemeContext';
 import Counter from './components/Counter';
+import ListUsers from './components/ListUsers';
+import OtherHooks from './components/OtherHooks';
 
 function App() {
 	const [actualTheme, setActualTheme] = useState('light');
@@ -27,14 +29,20 @@ function App() {
 					</Button>
 				</header>
 				<Container className='pb-4'>
-				<Row className='g-4'>
-					<Col md={6}>
-						<Counter />
-					</Col>
-					<Col md={6}>
-					</Col>
-
-				</Row>
+					<Row className='g-4'>
+						<Col>
+							<h3>Lista utenti</h3>
+							<ListUsers />
+						</Col>
+					</Row>
+					<Row className='g-4'>
+						<Col md={6}>
+							<Counter />
+						</Col>
+						<Col md={6}>
+							<OtherHooks />
+						</Col>
+					</Row>
 				</Container>
 			</div>
 		</ThemeContext>
