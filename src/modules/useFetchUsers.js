@@ -1,14 +1,14 @@
 import { useState, useEffect } from 'react';
 
 export const useFetchUsers = (fetchUrl) => {
-	const [users, setUsers] = useState(null);
+	const [data, setData] = useState(null);
 	const [isLoading, setIsLoading] = useState(false);
 	const [fetchError, setFetchError] = useState(null);
 
 	useEffect(() => {
 		const controller = new AbortController();
 
-		const loadUsers = async () => {
+		const loadData = async () => {
 			setIsLoading(true);
 			setFetchError(null);
 
@@ -20,18 +20,16 @@ export const useFetchUsers = (fetchUrl) => {
 					throw new Error(
 						`Errore fetch ${response.status}: ${response.text()}`,
 					);
-				setUsers(await response.json());
+				setData(await response.json());
 			} catch (err) {
 				if (err.name !== 'AbortError') setFetchError(err.message);
 			} finally {
 				if (!controller.signal.aborted) setIsLoading(false);
 			}
 		};
-		loadUsers();
+		loadData();
 		return () => controller.abort();
 	}, [fetchUrl]);
 
-    console.log(users);
-
-	return { users, isLoading, fetchError };
+	return { data, isLoading, fetchError };
 };

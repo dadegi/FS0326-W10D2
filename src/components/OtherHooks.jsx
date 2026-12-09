@@ -21,7 +21,7 @@ const OtherHooks = () => {
 					ref={inputRef}
 					placeholder='Cerca...'
 					aria-label='cerca'
-                    value={print}
+                    defaultValue={print}
 				/>
 				<Button onClick={() => inputRef.current.focus()}>
 					Evidenzia l'input

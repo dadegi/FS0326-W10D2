@@ -5,9 +5,18 @@ import { ThemeContext } from './modules/ThemeContext';
 import Counter from './components/Counter';
 import ListUsers from './components/ListUsers';
 import OtherHooks from './components/OtherHooks';
+import Posts from './components/Posts';
+import { useFetchUsers } from './modules/useFetchUsers';
+import FetchSpinner from './components/FetchSpinner';
+import FetchError from './components/FetchError';
 
 function App() {
+	const FETCH_URL = 'https://jsonplaceholder.typicode.com/users';
+
+	const { data: users, isLoading, fetchError } = useFetchUsers(FETCH_URL);
+
 	const [actualTheme, setActualTheme] = useState('light');
+	const [selected, setSelected] = useState(null);
 
 	const changeTheme = () =>
 		setActualTheme((theme) => (theme === 'light' ? 'dark' : 'light'));
@@ -29,12 +38,24 @@ function App() {
 					</Button>
 				</header>
 				<Container className='pb-4'>
-					<Row className='g-4'>
-						<Col>
+					<Row className='mt-3'>
+						<Col md={6}>
 							<h3>Lista utenti</h3>
-							<ListUsers />
+							{isLoading && <FetchSpinner />}
+							{fetchError && <FetchError error={fetchError} />}
+							{!isLoading && !fetchError && users && (
+								<ListUsers
+									users={users}
+									selectedId={selected}
+									onSelect={setSelected}
+								/>
+							)}
+						</Col>
+						<Col md={6}>
+							<Posts userId={selected} />
 						</Col>
 					</Row>
+					<hr />
 					<Row className='g-4'>
 						<Col md={6}>
 							<Counter />

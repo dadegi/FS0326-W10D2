@@ -34,16 +34,21 @@ const Counter = () => {
 		setCount((c) => c - 1);
 	};
 
+	const reset = () => {
+		setCount(0);
+	};
+
 	return (
 		<div className='p-3 border rounded'>
 			<h3>Contatore: {count}</h3>
 			<ButtonGroup className='mb-3'>
 				<Button onClick={add}>Incrementa</Button>
 				<Button onClick={reduce}>Decrementa</Button>
+				<Button onClick={reset}>Azzera</Button>
 			</ButtonGroup>
 			<p className='mb-0'>Secondi trascorsi: {seconds}</p>
 			<hr />
-			{/* Gestione array: mai push o sort, che modificano l'array, va usato sempre il setter indicato nel setState */}
+			{/* Gestione array: mai push/sort/splice sullo state: modificano l'array originale e React non rileva il cambiamento. Si deve operare sempre su un array nuovo. */}
 			<h3>Gestione array numerico</h3>
 			<p>{numArray.join(', ')}</p>
 			<ButtonGroup size='sm' className='mb-3'>

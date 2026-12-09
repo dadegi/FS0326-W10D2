@@ -1,28 +1,27 @@
 import { ListGroup, Alert, Spinner } from 'react-bootstrap';
-import { useFetchUsers } from '../modules/useFetchUsers';
 
-const FETCH_URL = 'https://jsonplaceholder.typicode.com/users';
-
-const ListUsers = () => {
-	const { users, isLoading, fetchError } = useFetchUsers(FETCH_URL);
+const ListUsers = ({ users, selectedId, onSelect }) => {
+	const selectedUser = users.find((u) => u.id === selectedId);
 
 	return (
 		<>
-			{isLoading && (
-				<Spinner animation='border' role='status'>
-					<span className='visually-hidden'>Caricamento...</span>
-				</Spinner>
-			)}
-			{fetchError && <Alert variant='danger'>Errore: {fetchError}</Alert>}
-			{!isLoading && !fetchError && users && (
-				<ListGroup>
-					{users?.map((user) => (
-						<ListGroup.Item key={user.id}>
-							{user.name}
-						</ListGroup.Item>
-					))}
-				</ListGroup>
-			)}
+			<ListGroup>
+				{users?.map((user) => (
+					<ListGroup.Item
+						key={user.id}
+						action
+						className={user.id === selectedId ? 'selected' : ''}
+						onClick={() => onSelect(user.id)}
+					>
+						{user.name} - {user.email}
+					</ListGroup.Item>
+				))}
+			</ListGroup>
+			<p className='mt-3'>
+				{selectedUser
+					? `Hai selezionato ${selectedUser.name}`
+					: 'Nessun utente selezionato'}
+			</p>
 		</>
 	);
 };
